@@ -114,7 +114,7 @@ void clh_mutex_lock(clh_mutex_t * self)
     clh_mutex_node_t *prev = atomic_exchange(&self->tail, mynode);
 
     // This thread's node is now in the queue, so wait until it is its turn
-    char prev_islocked = atomic_load_explicit(&prev->succ_must_wait, memory_order_relaxed);
+    char prev_islocked = atomic_load_explicit(&prev->succ_must_wait, memory_order_acquire);
     if (prev_islocked) {
         while (prev_islocked) {
             sched_yield();  // Replace this with thrd_yield() if you use <threads.h>
